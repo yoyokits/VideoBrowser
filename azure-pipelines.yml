@@ -27,9 +27,16 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
+# windows-latest ships a Visual Studio version that VSTest@2 'latest' cannot find,
+# so install the test platform from NuGet and use it instead.
+- task: VisualStudioTestPlatformInstaller@1
+  inputs:
+    packageFeedSelector: 'nugetOrg'
+    versionSelector: 'latestStable'
+
 - task: VSTest@2
   inputs:
-    vsTestVersion: 'latest'
+    vsTestVersion: 'toolsInstaller'
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
     otherConsoleOptions: '/platform:x64 /Framework:.NETFramework,Version=v4.6.2'
